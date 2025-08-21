@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Técnico Já! — Soluções técnicas no seu tempo</title>
+    <meta name="description"
+        content="Técnico Já! conecta você a profissionais técnicos de forma rápida, confiável e transparente." />
+
+    <!-- Fonte moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b1020;
+            --bg-2: #0e1428;
+            --text: #e6e9f0;
+            --muted: #a9b0c3;
+            --brand: #6ee7f9;
+            /* ciano claro */
+            --brand-2: #7c3aed;
+            /* roxo */
+            --accent: #22d3ee;
+            --card: rgba(255, 255, 255, 0.06);
+            --stroke: rgba(255, 255, 255, 0.12);
+            --shadow: 0 20px 60px rgba(0, 0, 0, .35);
+            --radius: 18px;
+            --container: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            color: var(--text);
+            background: radial-gradient(1200px 600px at 80% -10%, rgba(124, 58, 237, .35), transparent 55%),
+                radial-gradient(900px 500px at -10% 20%, rgba(34, 211, 238, .25), transparent 60%),
+                linear-gradient(180deg, var(--bg), var(--bg-2));
+            background-attachment: fixed;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(100% - 32px, var(--container));
+            margin-inline: auto;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: saturate(140%) blur(10px);
+            background: linear-gradient(180deg, rgba(11, 16, 32, .75), rgba(11, 16, 32, .55));
+            border-bottom: 1px solid var(--stroke);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: .2px;
+        }
+
+        .brand .logo {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--brand-2));
+            box-shadow: var(--shadow);
+        }
+
+        .nav-cta a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--brand-2));
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, .15);
+            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+        }
+
+        .nav-cta a:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, .35);
+        }
+
+        /* Hero */
+        .hero {
+            padding: clamp(48px, 8vw, 120px) 0 64px;
+            position: relative;
+            overflow: clip;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 940px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border: 1px solid var(--stroke);
+            border-radius: 999px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 4.5vw, 56px);
+            line-height: 1.05;
+            margin: 14px 0 16px;
+            letter-spacing: -.02em;
+        }
+
+        .hero p {
+            font-size: clamp(16px, 2.2vw, 19px);
+            color: var(--muted);
+            margin: 0 0 26px;
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary,
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            border: 1px solid var(--stroke);
+            transition: transform .18s ease, box-shadow .18s ease, background .18s ease, filter .18s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--brand-2));
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+            box-shadow: 0 14px 40px rgba(124, 58, 237, .35);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, .04);
+            color: var(--text);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, .07);
+            transform: translateY(-1px);
+        }
+
+        .hero-card {
+            background: radial-gradient(800px 300px at 10% -10%, rgba(124, 58, 237, .35), transparent 40%),
+                linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .03));
+            border: 1px solid var(--stroke);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .stat {
+            background: var(--card);
+            border: 1px solid var(--stroke);
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .stat b {
+            font-size: 22px;
+        }
+
+        .stat span {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 480px) {
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Features */
+        .section {
+            padding: 72px 0;
+        }
+
+        .section h2 {
+            font-size: clamp(26px, 3.6vw, 40px);
+            margin: 0 0 12px;
+            letter-spacing: -.01em;
+        }
+
+        .section p.lead {
+            color: var(--muted);
+            margin: 0 0 32px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        @media (max-width: 960px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+            border: 1px solid var(--stroke);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .feature h3 {
+            margin: 10px 0 8px;
+            font-size: 18px;
+        }
+
+        .feature p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .feature .icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(34, 211, 238, .9), rgba(124, 58, 237, .9));
+            border: 1px solid rgba(255, 255, 255, .25);
+        }
+
+        /* CTA strip */
+        .cta-strip {
+            margin-top: 20px;
+            border-radius: 18px;
+            padding: 28px;
+            background: linear-gradient(135deg, rgba(34, 211, 238, .2), rgba(124, 58, 237, .18));
+            border: 1px solid var(--stroke);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        @media (max-width: 960px) {
+            .testimonials {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quote {
+            background: var(--card);
+            border: 1px solid var(--stroke);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .quote p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .quote .who {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 14px;
+            font-weight: 600;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--brand-2));
+            display: inline-block;
+        }
+
+         footer {
+            background: #0b0f1a;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--muted);
+            margin-top: auto;
+        }
+
+        .footer-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Accessibility prefers-reduced-motion */
+        @media (prefers-reduced-motion: no-preference) {
+            .floaty {
+                animation: float 6s ease-in-out infinite;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav">
+            <a class="brand" href="#" aria-label="Início Técnico Já!">
+               <img src="img/Técnico Já logo (1).png" alt="" width="110" height="56" class="">
+                
+            </a>
+            <div class="nav-cta">
+            
+              
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="badge floaty" aria-label="Disponível 24/7">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Atendimento ágil e confiável
+                </span>
+                <h1>Suporte técnico quando você <em>precisa</em>.</h1>
+                <p>O <strong>Técnico Já!</strong> conecta você a profissionais qualificados para resolver problemas de
+                    informática, redes e dispositivos — do diagnóstico à solução, sem complicação.</p>
+
+                <div class="cta-row">
+                    <!-- Botão principal (redireciona para o site) -->
+                    <a class="btn-primary" href="tecnicos.html" target="_blank" rel="noopener"
+                        aria-label="Abrir Técnico Já! em uma nova guia">
+                        Acessar Técnico Já!
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <path d="M7 17L17 7" stroke="white" stroke-width="2" stroke-linecap="round" />
+                            <path d="M9 7h8v8" stroke="white" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </a>
+
+                    <a class="btn-ghost" href="#features" aria-label="Ir para recursos">Ver recursos</a>
+                </div>
+
+                <div class="cta-strip" role="note" aria-label="Destaque">
+                    Sem taxas escondidas. Orçamentos claros. Profissionais avaliados por clientes reais.
+                </div>
+            </div>
+
+            <div class="hero-card" aria-label="Resumo em destaque">
+                <div class="stat-grid">
+                    <div class="stat">
+                        <b>0</b>
+                        <span>Atendimentos concluídos</span>
+                    </div>
+                    <div class="stat">
+                        <b>5/5</b>
+                        <span>Avaliação média</span>
+                    </div>
+                    <div class="stat">
+                        <b>Não sei</b>
+                        <span>Tempo médio de resposta</span>
+                    </div>
+                </div>
+                <div style="margin-top:18px; color: var(--muted); font-size: 14px;">
+                    Cobertura em grandes capitais, atendimento remoto em todo o Brasil.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+        <div class="container">
+            <h2>O jeito moderno de contratar suporte técnico</h2>
+            <p class="lead">Transparência, velocidade e qualidade — tudo em um só lugar.</p>
+            <div class="feature-grid">
+                <article class="feature">
+                    <div class="icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 7h16v10H4z" stroke="white" stroke-opacity=".9" stroke-width="2" />
+                            <path d="M2 17h20" stroke="white" stroke-opacity=".9" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <h3>Informática &amp; periféricos</h3>
+                    <p>Formatação, upgrades, recuperação de sistema, impressoras, backups e mais.</p>
+                </article>
+
+               
+
+               
+
+                <article class="feature">
+                    <div class="icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="9" stroke="white" stroke-opacity=".9" stroke-width="2" />
+                            <path d="M8 12h5l3 3" stroke="white" stroke-opacity=".9" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <h3>Agendamento flexível</h3>
+                    <p>Escolha o melhor horário e acompanhe o status em tempo real.</p>
+                </article>
+
+                <article class="feature">
+                    <div class="icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2l3 6 6 .9-4.5 4.3L18 20l-6-3-6 3 1.5-6.8L3 8.9 9 8z" stroke="white"
+                                stroke-opacity=".9" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <h3>Profissionais verificados</h3>
+                    <p>Carteira de prestadores auditada, com avaliações e histórico.</p>
+                </article>
+
+                <article class="feature">
+                    <div class="icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 12h16M12 4v16" stroke="white" stroke-opacity=".9" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <h3>Preços claros</h3>
+                    <p>Orçamentos objetivos e pagamento seguro direto pelo app.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="section">
+        <div class="container">
+            <h2>Quem já usou, recomenda</h2>
+            <p class="lead">Feedback real de clientes satisfeitos.</p>
+            <div class="testimonials">
+                <div class="quote">
+                    <p>“Em menos de uma hora já tinham resolvido meu Wi‑Fi. Atendimento nota 10!”</p>
+                    <div class="who"><span class="avatar" aria-hidden="true"></span> Camila, São Paulo</div>
+                </div>
+                <div class="quote">
+                    <p>“Suporte remoto super prático. Fizeram a limpeza do meu PC e ficou novo.”</p>
+                    <div class="who"><span class="avatar" aria-hidden="true"></span> João, Belo Horizonte</div>
+                </div>
+                <div class="quote">
+                    <p>“Gostei da transparência de valores e do cuidado com a segurança.”</p>
+                    <div class="who"><span class="avatar" aria-hidden="true"></span> Renata, Curitiba</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="section" aria-label="Chamada para ação final">
+        <div class="container" style="text-align:center">
+            <h2>Pronto para resolver seu problema agora?</h2>
+            <p class="lead">Clique no botão abaixo e acesse o <strong>Técnico Já!</strong>.</p>
+            <!-- Botão principal repetido para conversão -->
+            <p>
+                <a class="btn-primary" href="tecnicos.html" target="_blank" rel="noopener"
+                    aria-label="Abrir Técnico Já!">
+                    Ir para o site Técnico Já!
+                </a>
+            </p>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-wrap">
+            <p>© <span id="year"></span> Técnico Já ® — Todos os direitos reservados</p>
+            <p class="footer-links">
+                <a href="#">Quem Somos</a> ·
+                <a href="#">Contato</a> ·
+                <a href="#">Política de Privacidade</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Atualiza o ano no rodapé
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

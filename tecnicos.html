@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lista de Clientes — Técnico Já!</title>
+    <style>
+        :root {
+            --bg: #0b1020;
+            --card: #12192b;
+            --muted: #a9b0c3;
+            --text: #e6e9f0;
+            --primary: #7c3aed;
+            --accent: #22d3ee;
+            --ring: rgba(124, 58, 237, .35);
+            --stroke: rgba(255, 255, 255, 0.12);
+
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans";
+            background: radial-gradient(1000px 600px at 80% -10%, rgba(124, 58, 237, .25), transparent 55%),
+                radial-gradient(800px 500px at -10% 20%, rgba(34, 211, 238, .2), transparent 60%),
+                linear-gradient(180deg, var(--bg), #0e1420);
+            color: var(--text);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: saturate(150%) blur(10px);
+            background: rgba(11, 15, 32, .75);
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .brand img {
+            height: 42px;
+        }
+
+        h1 {
+            font-size: clamp(20px, 2.5vw, 28px);
+            margin: 0;
+            letter-spacing: .2px;
+        }
+
+        .controls {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: 1.2fr .8fr .8fr;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 800px) {
+            .controls {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        input[type="search"],
+        select {
+            width: 100%;
+            padding: 12px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            background: var(--card);
+            color: var(--text);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        input[type="search"]:focus,
+        select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 6px var(--ring);
+        }
+
+        main {
+            padding: 18px 0 40px;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin: 6px 0 14px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        @media (max-width: 1000px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            display: grid;
+            gap: 12px;
+            padding: 16px;
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+            transition: transform .15s ease, border-color .15s ease, background .2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            background: #162033;
+        }
+
+        .card .row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .logo-sm {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border: 1px solid rgba(255, 255, 255, .08);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .name {
+            font-weight: 700;
+            letter-spacing: .2px;
+        }
+
+        .small {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .btn {
+            appearance: none;
+            border: 1px solid rgba(255, 255, 255, .08);
+            background: #0f1621;
+            color: var(--text);
+            padding: 10px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all .2s ease;
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 6px var(--ring);
+        }
+
+        footer {
+            background: #0b0f1a;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--muted);
+            margin-top: auto;
+        }
+
+        .footer-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+
+            <div class="brand">
+                <a href="index.html">
+                    <img src="img/Técnico Já logo (1).png" alt="Logo Técnico Já">
+                </a>
+                <h1>Lista de Clientes</h1>
+            </div>
+            <div class="controls" role="search">
+                <input id="q" type="search" placeholder="Buscar por nome, cidade, palavra-chave…" aria-label="Buscar" />
+                <select id="ordenar" aria-label="Ordenar">
+                    <option value="az">Ordenar: A → Z</option>
+                    <option value="za">Ordenar: Z → A</option>
+                    <option value="recentes">Mais recentes</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="meta">
+            <div id="contador">0 clientes</div>
+            <div>Técnico Já® </div>
+        </div>
+
+        <section id="grid" class="grid" aria-live="polite"></section>
+
+    </main>
+    <footer>
+        <div class="footer-wrap">
+            <p>© <span id="year"></span> Técnico Já ® — Todos os direitos reservados</p>
+            <p class="footer-links">
+                <a href="#">Quem Somos</a> ·
+                <a href="#">Contato</a> ·
+                <a href="#">Política de Privacidade</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const clientes = [
+            { id: 1, nome: "Mechido Digital Entertainment", cidade: "São Paulo - SP", desde: "2002-10-18" },
+            { id: 2, nome: "Edercityclub", cidade: "Curitiba - PR", desde: "2019-03-11" },
+            { id: 3, nome: "Alpha Instalações", cidade: "Porto Alegre - RS", desde: "2016-07-01" },
+            { id: 4, nome: "XiruTech", cidade: "Belo Horizonte - MG", desde: "2021-01-22" },
+            { id: 5, nome: "Hardware Nova Era", cidade: "Florianópolis - SC", desde: "2014-05-10" },
+            { id: 6, nome: "InfoPower Solutions", cidade: "São José - SC", desde: "2017-08-05" },
+            { id: 7, nome: "TecnoFix", cidade: "Campinas - SP", desde: "2020-02-14" },
+            { id: 8, nome: "RedeSmart", cidade: "Rio de Janeiro - RJ", desde: "2013-11-23" },
+            { id: 9, nome: "ConectaPlus", cidade: "Salvador - BA", desde: "2022-04-30" },
+
+        ];
+
+        const grid = document.getElementById('grid');
+        const contador = document.getElementById('contador');
+        const q = document.getElementById('q');
+        const ordenar = document.getElementById('ordenar');
+
+        function render(lista) {
+            grid.innerHTML = '';
+            for (const c of lista) {
+                const el = document.createElement('article');
+                el.className = 'card';
+                el.innerHTML = `
+          <div class="row">
+            <div class="logo-sm" aria-hidden="true">${c.nome.substring(0, 2).toUpperCase()}</div>
+            <div>
+              <div class="name">${c.nome}</div>
+              <div class="small">${c.cidade}</div>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#" aria-label="Ver perfil de ${c.nome}">Ver perfil</a>
+            <button class="btn primary" aria-label="Contatar ${c.nome}">Contato</button>
+          </div>
+        `;
+                grid.appendChild(el);
+            }
+            contador.textContent = `${lista.length} ${lista.length === 1 ? 'cliente' : 'clientes'}`;
+        }
+
+        function filtrarOrdenar() {
+            const termo = q.value.trim().toLowerCase();
+
+            let lista = clientes.filter(c => {
+                const texto = [c.nome, c.cidade].join(' ').toLowerCase();
+                const okTermo = !termo || texto.includes(termo);
+                return okTermo;
+            });
+
+            const byName = (a, b) => a.nome.localeCompare(b.nome);
+            const byDateDesc = (a, b) => new Date(b.desde) - new Date(a.desde);
+
+            if (ordenar.value === 'az') lista.sort(byName);
+            if (ordenar.value === 'za') lista.sort(byName).reverse();
+            if (ordenar.value === 'recentes') lista.sort(byDateDesc);
+
+            render(lista);
+        }
+
+        q.addEventListener('input', filtrarOrdenar);
+        ordenar.addEventListener('change', filtrarOrdenar);
+
+        filtrarOrdenar();
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
